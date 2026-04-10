@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For you ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-bloom" aria-hidden="true"></div>
+    <div class="bg-bloom bg-bloom--2" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="brand">
+        <span class="brand__spark">✦</span>
+        <p class="brand__hint">A little something, just for you</p>
+      </header>
+
+      <div class="progress" role="navigation" aria-label="Steps">
+        <span class="progress__dot is-active" data-step="1"></span>
+        <span class="progress__dot" data-step="2"></span>
+        <span class="progress__dot" data-step="3"></span>
+        <span class="progress__dot" data-step="4"></span>
+      </div>
+
+      <!-- Step 1: Yes / No (first) -->
+      <section class="card step is-visible" id="step-yesno" data-step="1" aria-labelledby="step-yesno-title">
+        <h1 id="step-yesno-title" class="card__title">Before anything else…</h1>
+        <p class="card__lede">Will you let me take you out on this date?</p>
+        <div class="yesno" id="yesno-zone">
+          <button type="button" class="btn btn--primary btn--wide" id="btn-yes">Yes</button>
+          <button type="button" class="btn btn--no" id="btn-no" tabindex="-1" aria-hidden="false">No</button>
+        </div>
+      </section>
+
+      <!-- Step 2: Where (Bangalore traffic long drives) -->
+      <section class="card step" id="step-place" data-step="2" aria-labelledby="step-place-title" hidden>
+        <h1 id="step-place-title" class="card__title">Where shall we go?</h1>
+        <p class="card__lede">Pick your flavour of Bangalore chaos.</p>
+        <fieldset class="options">
+          <legend class="visually-hidden">Long drive options</legend>
+          <label class="option">
+            <input type="radio" name="place" value="cafe" required data-label="Cozy Cafe Vibes" />
+            <span class="option__face">
+              <span class="option__icon">☕</span>
+              <span class="option__text">Cozy Cafe Vibes</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="place" value="dinner" data-label="Dinner Under the Stars" />
+            <span class="option__face">
+              <span class="option__icon">🌙</span>
+              <span class="option__text">Dinner Under the Stars</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="place" value="drive" data-label="Drive" />
+            <span class="option__face">
+              <span class="option__icon">🚗</span>
+              <span class="option__text">Drive</span>
+            </span>
+          </label>
+        </fieldset>
+        <div class="card__actions">
+          <button type="button" class="btn btn--ghost" data-back>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 3: When -->
+      <section class="card step" id="step-when" data-step="3" aria-labelledby="step-when-title" hidden>
+        <h1 id="step-when-title" class="card__title">When works for you?</h1>
+        <p class="card__lede">Choose a slot — I’ll be ready (and probably on the way to get you).</p>
+        <fieldset class="options">
+          <legend class="visually-hidden">Date time options</legend>
+          <label class="option">
+            <input type="radio" name="when" value="sat4" required data-label="Saturday 4 pm" />
+            <span class="option__face">
+              <span class="option__icon">🕓</span>
+              <span class="option__text">Saturday 4 pm</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="when" value="sat6" data-label="Saturday 6 pm" />
+            <span class="option__face">
+              <span class="option__icon">🕕</span>
+              <span class="option__text">Saturday 6 pm</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="when" value="sun2" data-label="Sunday 2 pm" />
+            <span class="option__face">
+              <span class="option__icon">🕑</span>
+              <span class="option__text">Sunday 2 pm</span>
+            </span>
+          </label>
+        </fieldset>
+        <div class="card__actions">
+          <button type="button" class="btn btn--ghost" data-back>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 4: Recap bubbles + love note -->
+      <section class="card step step--finale" id="step-finale" data-step="4" aria-labelledby="step-finale-title" hidden>
+        <div class="finale__hearts" aria-hidden="true">♥</div>
+        <h1 id="step-finale-title" class="card__title finale__title">You said yes</h1>
+        <p class="finale__recap-label">Here’s what we’re doing</p>
+        <ul class="bubbles" id="finale-bubbles" aria-label="Her choices"></ul>
+        <p class="finale__message">
+          I’m already smiling thinking about it — even if Bangalore traffic has other plans. I can’t wait to share this one with you.
+        </p>
+        <p class="finale__signoff">See you soon 😉😉</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
